@@ -1,0 +1,977 @@
+{
+  "platform": "bank-marketing-regime-conformal-platform",
+  "version": "1.0.0",
+  "author": "Alejandro Montejo de Luna",
+  "elapsed_seconds": 15.48,
+  "dataset": {
+    "source": "UCI ML Repository #222 — Bank Marketing (bank-additional-full.csv, Moro et al. 2014, CC BY 4.0).",
+    "synthetic_rows": 0,
+    "raw_rows": 41188,
+    "quarantined_duplicates": 12,
+    "silver_clean_rows": 41176,
+    "pdays_999_sentinel_rows": 39661,
+    "duration_zero_rows": 4,
+    "unknown_cells_total": 12716,
+    "subscribed_total": 4639,
+    "subscribed_pct": 11.27,
+    "feature_names": [
+      "age",
+      "is_prev_contacted",
+      "pdays_clean",
+      "campaign",
+      "previous",
+      "is_cellular",
+      "poutcome_success",
+      "poutcome_failure",
+      "job_retired",
+      "job_student",
+      "job_blue_collar",
+      "job_admin_mgmt",
+      "edu_university",
+      "marital_single",
+      "has_housing_loan",
+      "has_personal_loan",
+      "default_unknown",
+      "month_sin",
+      "month_cos"
+    ],
+    "macro_feature_names": [
+      "emp_var_rate",
+      "cons_price_idx",
+      "cons_conf_idx",
+      "euribor3m",
+      "nr_employed"
+    ],
+    "with_macro_feature_names": [
+      "age",
+      "is_prev_contacted",
+      "pdays_clean",
+      "campaign",
+      "previous",
+      "is_cellular",
+      "poutcome_success",
+      "poutcome_failure",
+      "job_retired",
+      "job_student",
+      "job_blue_collar",
+      "job_admin_mgmt",
+      "edu_university",
+      "marital_single",
+      "has_housing_loan",
+      "has_personal_loan",
+      "default_unknown",
+      "month_sin",
+      "month_cos",
+      "emp_var_rate",
+      "cons_price_idx",
+      "cons_conf_idx",
+      "euribor3m",
+      "nr_employed"
+    ],
+    "leaked_feature_names": [
+      "age",
+      "is_prev_contacted",
+      "pdays_clean",
+      "campaign",
+      "previous",
+      "is_cellular",
+      "poutcome_success",
+      "poutcome_failure",
+      "job_retired",
+      "job_student",
+      "job_blue_collar",
+      "job_admin_mgmt",
+      "edu_university",
+      "marital_single",
+      "has_housing_loan",
+      "has_personal_loan",
+      "default_unknown",
+      "month_sin",
+      "month_cos",
+      "emp_var_rate",
+      "cons_price_idx",
+      "cons_conf_idx",
+      "euribor3m",
+      "nr_employed",
+      "duration"
+    ],
+    "age_bands": [
+      "<30",
+      "30-44",
+      "45-59",
+      "60+"
+    ],
+    "year_breakdown": [
+      {
+        "year": 2008,
+        "rows": 27682,
+        "subscribed": 1339,
+        "sub_rate_pct": 4.84,
+        "euribor_min": 3.053,
+        "euribor_max": 5.045
+      },
+      {
+        "year": 2009,
+        "rows": 11436,
+        "subscribed": 2227,
+        "sub_rate_pct": 19.47,
+        "euribor_min": 0.7,
+        "euribor_max": 1.811
+      },
+      {
+        "year": 2010,
+        "rows": 2058,
+        "subscribed": 1073,
+        "sub_rate_pct": 52.14,
+        "euribor_min": 0.634,
+        "euribor_max": 1.05
+      }
+    ],
+    "splits": {
+      "train": {
+        "rows": 25426,
+        "subscribed": 1208,
+        "sub_rate_pct": 4.75
+      },
+      "cal": {
+        "rows": 5868,
+        "subscribed": 799,
+        "sub_rate_pct": 13.62
+      },
+      "test": {
+        "rows": 7824,
+        "subscribed": 1559,
+        "sub_rate_pct": 19.93
+      },
+      "shift_cal": {
+        "rows": 617,
+        "subscribed": 357,
+        "sub_rate_pct": 57.86
+      },
+      "shift_test": {
+        "rows": 1441,
+        "subscribed": 716,
+        "sub_rate_pct": 49.69
+      }
+    }
+  },
+  "sql_assertions": [
+    {
+      "name": "raw_rows_accounted",
+      "value": 41188,
+      "passed": true
+    },
+    {
+      "name": "exact_duplicates_quarantined",
+      "value": 12,
+      "passed": true
+    },
+    {
+      "name": "silver_dedup_rows",
+      "value": 41176,
+      "passed": true
+    },
+    {
+      "name": "pdays_999_sentinel_repaired",
+      "value": 39661,
+      "passed": true
+    },
+    {
+      "name": "zero_leakage_train_cal_test_2010",
+      "value": 0,
+      "passed": true
+    },
+    {
+      "name": "three_campaign_years_2008_2010",
+      "value": 3,
+      "passed": true
+    },
+    {
+      "name": "four_age_bands",
+      "value": 4,
+      "passed": true
+    },
+    {
+      "name": "zero_null_engineered_fields",
+      "value": 0,
+      "passed": true
+    }
+  ],
+  "benchmark": {
+    "champion_model": "clean_crm_irls_platt",
+    "models": {
+      "random_split_leaked_duration_gbt": {
+        "roc_auc": 0.9445,
+        "pr_auc": 0.5793,
+        "brier": 0.0513,
+        "ece": 0.0158,
+        "tpr": 0.3375,
+        "fpr": 0.019,
+        "precision": 0.6389,
+        "f1": 0.4417,
+        "tp": 299,
+        "fp": 169,
+        "fn": 587,
+        "tn": 8725
+      },
+      "random_split_with_macro_gbt": {
+        "roc_auc": 0.7564,
+        "pr_auc": 0.3483,
+        "brier": 0.0697,
+        "ece": 0.0081,
+        "tpr": 0.0982,
+        "fpr": 0.0047,
+        "precision": 0.6744,
+        "f1": 0.1714,
+        "tp": 87,
+        "fp": 42,
+        "fn": 799,
+        "tn": 8852
+      },
+      "chrono_leaked_duration_gbt": {
+        "roc_auc": 0.7973,
+        "pr_auc": 0.4398,
+        "brier": 0.1648,
+        "ece": 0.1512,
+        "tpr": 0.0135,
+        "fpr": 0.007,
+        "precision": 0.3231,
+        "f1": 0.0259,
+        "tp": 21,
+        "fp": 44,
+        "fn": 1538,
+        "tn": 6221
+      },
+      "chrono_leaked_deployed_zero": {
+        "roc_auc": 0.6043,
+        "pr_auc": 0.2818,
+        "brier": 0.1969,
+        "ece": 0.1959,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1559,
+        "tn": 6265
+      },
+      "chrono_with_macro_irls": {
+        "roc_auc": 0.4685,
+        "pr_auc": 0.2176,
+        "brier": 0.1894,
+        "ece": 0.1724,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1559,
+        "tn": 6265
+      },
+      "chrono_with_macro_gbt": {
+        "roc_auc": 0.5704,
+        "pr_auc": 0.2679,
+        "brier": 0.1806,
+        "ece": 0.151,
+        "tpr": 0.0051,
+        "fpr": 0.0018,
+        "precision": 0.4211,
+        "f1": 0.0101,
+        "tp": 8,
+        "fp": 11,
+        "fn": 1551,
+        "tn": 6254
+      },
+      "prev_contact_heuristic": {
+        "roc_auc": 0.5953,
+        "pr_auc": 0.2824,
+        "brier": 0.1551,
+        "ece": 0.0876,
+        "tpr": 0.2174,
+        "fpr": 0.0393,
+        "precision": 0.5795,
+        "f1": 0.3162,
+        "tp": 339,
+        "fp": 246,
+        "fn": 1220,
+        "tn": 6019
+      },
+      "clean_crm_irls_raw": {
+        "roc_auc": 0.7263,
+        "pr_auc": 0.3989,
+        "brier": 0.1795,
+        "ece": 0.1592,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1559,
+        "tn": 6265
+      },
+      "clean_crm_irls_platt": {
+        "roc_auc": 0.7263,
+        "pr_auc": 0.3989,
+        "brier": 0.1757,
+        "ece": 0.1288,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1559,
+        "tn": 6265
+      },
+      "clean_crm_irls_pava": {
+        "roc_auc": 0.5986,
+        "pr_auc": 0.2657,
+        "brier": 0.1573,
+        "ece": 0.0656,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1559,
+        "tn": 6265
+      },
+      "clean_crm_gbt_raw": {
+        "roc_auc": 0.7286,
+        "pr_auc": 0.3681,
+        "brier": 0.1771,
+        "ece": 0.1496,
+        "tpr": 0.0712,
+        "fpr": 0.0267,
+        "precision": 0.3993,
+        "f1": 0.1208,
+        "tp": 111,
+        "fp": 167,
+        "fn": 1448,
+        "tn": 6098
+      },
+      "clean_crm_gbt_platt": {
+        "roc_auc": 0.7286,
+        "pr_auc": 0.3681,
+        "brier": 0.1795,
+        "ece": 0.1426,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1559,
+        "tn": 6265
+      },
+      "clean_crm_gbt_pava": {
+        "roc_auc": 0.5189,
+        "pr_auc": 0.1377,
+        "brier": 0.1633,
+        "ece": 0.0646,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1559,
+        "tn": 6265
+      }
+    },
+    "leakage_gap": {
+      "random_dur_vs_clean_roc": 0.2182,
+      "macro_proxy_irls_gain_roc": 0.2578,
+      "chrono_dur_zero_collapse_roc": 0.193
+    },
+    "backtest_3period": [
+      {
+        "period": "W1 (50→65%)",
+        "train_rows": 19559,
+        "test_rows": 5867,
+        "test_pos_pct": 5.45,
+        "irls_roc": 0.4442,
+        "irls_pr": 0.0483,
+        "gbt_roc": 0.4387,
+        "gbt_pr": 0.0497
+      },
+      {
+        "period": "W2 (65→80%)",
+        "train_rows": 25426,
+        "test_rows": 5868,
+        "test_pos_pct": 13.62,
+        "irls_roc": 0.4413,
+        "irls_pr": 0.1132,
+        "gbt_roc": 0.4398,
+        "gbt_pr": 0.1122
+      },
+      {
+        "period": "W3 (80→100%)",
+        "train_rows": 31294,
+        "test_rows": 7824,
+        "test_pos_pct": 19.93,
+        "irls_roc": 0.5627,
+        "irls_pr": 0.3062,
+        "gbt_roc": 0.6257,
+        "gbt_pr": 0.3231
+      }
+    ],
+    "calibration_curves": {
+      "raw": [
+        {
+          "mean_pred": 0.038,
+          "empirical_rate": 0.1901,
+          "count": 7627
+        },
+        {
+          "mean_pred": 0.1202,
+          "empirical_rate": 0.5533,
+          "count": 197
+        }
+      ],
+      "platt": [
+        {
+          "mean_pred": 0.0705,
+          "empirical_rate": 0.1993,
+          "count": 7824
+        }
+      ],
+      "pava": [
+        {
+          "mean_pred": 0.0968,
+          "empirical_rate": 0.0664,
+          "count": 1296
+        },
+        {
+          "mean_pred": 0.1432,
+          "empirical_rate": 0.2127,
+          "count": 6276
+        },
+        {
+          "mean_pred": 0.4,
+          "empirical_rate": 0.5476,
+          "count": 252
+        }
+      ]
+    },
+    "conformal": {
+      "model": "clean_crm_irls_platt",
+      "marginal": {
+        "alpha": 0.1,
+        "target_coverage": 0.9,
+        "mondrian": false,
+        "q0": 0.9297,
+        "q1": 0.9297,
+        "marginal_coverage": 0.9476,
+        "coverage_y0": 1.0,
+        "coverage_y1": 0.737,
+        "abstain_hitl_pct": 46.4,
+        "empty_set_pct": 0.0
+      },
+      "mondrian": {
+        "alpha": 0.1,
+        "target_coverage": 0.9,
+        "mondrian": true,
+        "q0": 0.0724,
+        "q1": 0.9314,
+        "marginal_coverage": 0.8948,
+        "coverage_y0": 0.8844,
+        "coverage_y1": 0.9365,
+        "abstain_hitl_pct": 65.39,
+        "empty_set_pct": 0.0
+      }
+    },
+    "regime_shift_2010": {
+      "champion_model": "clean_crm_irls_platt",
+      "source_period": "2008-2009 (high/falling Euribor)",
+      "target_period": "2010 (post-crisis low Euribor)",
+      "shift_cal_rows": 617,
+      "shift_test_rows": 1441,
+      "test_2009_pos_pct": 19.93,
+      "test_2010_pos_pct": 49.69,
+      "in_domain_2009": {
+        "roc_auc": 0.7263,
+        "pr_auc": 0.3989,
+        "brier": 0.1757,
+        "ece": 0.1288,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1559,
+        "tn": 6265
+      },
+      "shift_2010_raw": {
+        "roc_auc": 0.6171,
+        "pr_auc": 0.6027,
+        "brier": 0.4304,
+        "ece": 0.4305,
+        "tpr": 0.0,
+        "fpr": 0.0,
+        "precision": 0.0,
+        "f1": 0.0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 716,
+        "tn": 725
+      },
+      "shift_2010_platt_local": {
+        "roc_auc": 0.6171,
+        "pr_auc": 0.6027,
+        "brier": 0.3261,
+        "ece": 0.2921,
+        "tpr": 0.9874,
+        "fpr": 0.9793,
+        "precision": 0.4989,
+        "f1": 0.6629,
+        "tp": 707,
+        "fp": 710,
+        "fn": 9,
+        "tn": 15
+      },
+      "shift_2010_irls_roc": 0.6171,
+      "shift_2010_gbt_roc": 0.5259,
+      "ece_reduction_pct": 32.1
+    }
+  },
+  "economics": {
+    "disclaimer": "Tarifas comerciales ilustrativas para docencia: llamada €38, LTV depósito €180 (break-even Bayes p*=0.2111), revisión supervisor HITL €6.",
+    "assumptions": {
+      "call_cost_eur": 38.0,
+      "deposit_ltv_eur": 180.0,
+      "hitl_cost_eur": 6.0,
+      "bayes_threshold": 0.2111,
+      "test_leads": 7824,
+      "test_subscribers": 1559
+    },
+    "policies": {
+      "no_campaign": {
+        "policy": "no_campaign",
+        "calls_placed": 0.0,
+        "conversions": 0.0,
+        "capture_pct": 0.0,
+        "hitl_reviewed": 0,
+        "revenue_eur": 0.0,
+        "cost_eur": 0.0,
+        "net_profit_eur": 0.0,
+        "roi_pct": 0.0
+      },
+      "call_all": {
+        "policy": "call_all",
+        "calls_placed": 7824.0,
+        "conversions": 1559.0,
+        "capture_pct": 100.0,
+        "hitl_reviewed": 0,
+        "revenue_eur": 280620.0,
+        "cost_eur": 297312.0,
+        "net_profit_eur": -16692.0,
+        "roi_pct": -5.6
+      },
+      "random_20pct": {
+        "policy": "random_20pct",
+        "calls_placed": 1564.0,
+        "conversions": 302.0,
+        "capture_pct": 19.37,
+        "hitl_reviewed": 0,
+        "revenue_eur": 54360.0,
+        "cost_eur": 59432.0,
+        "net_profit_eur": -5072.0,
+        "roi_pct": -8.5
+      },
+      "prev_contact_rule": {
+        "policy": "prev_contact_rule",
+        "calls_placed": 645.0,
+        "conversions": 366.0,
+        "capture_pct": 23.48,
+        "hitl_reviewed": 0,
+        "revenue_eur": 65880.0,
+        "cost_eur": 24510.0,
+        "net_profit_eur": 41370.0,
+        "roi_pct": 168.8
+      },
+      "clean_gbt_thr_050": {
+        "policy": "clean_gbt_thr_050",
+        "calls_placed": 0.0,
+        "conversions": 0.0,
+        "capture_pct": 0.0,
+        "hitl_reviewed": 0,
+        "revenue_eur": 0.0,
+        "cost_eur": 0.0,
+        "net_profit_eur": 0.0,
+        "roi_pct": 0.0
+      },
+      "clean_irls_bayes": {
+        "policy": "clean_irls_bayes",
+        "calls_placed": 0.0,
+        "conversions": 0.0,
+        "capture_pct": 0.0,
+        "hitl_reviewed": 0,
+        "revenue_eur": 0.0,
+        "cost_eur": 0.0,
+        "net_profit_eur": 0.0,
+        "roi_pct": 0.0
+      },
+      "clean_gbt_bayes": {
+        "policy": "clean_gbt_bayes",
+        "calls_placed": 0.0,
+        "conversions": 0.0,
+        "capture_pct": 0.0,
+        "hitl_reviewed": 0,
+        "revenue_eur": 0.0,
+        "cost_eur": 0.0,
+        "net_profit_eur": 0.0,
+        "roi_pct": 0.0
+      },
+      "mondrian_hitl": {
+        "policy": "mondrian_hitl",
+        "calls_placed": 2103.1,
+        "conversions": 625.1,
+        "capture_pct": 40.1,
+        "hitl_reviewed": 5116,
+        "revenue_eur": 112518.0,
+        "cost_eur": 110615.7,
+        "net_profit_eur": 1902.3,
+        "roi_pct": 1.7
+      }
+    },
+    "threshold_sweep": [
+      {
+        "threshold": 0.02,
+        "net_profit_eur": -16692.0,
+        "capture_pct": 100.0
+      },
+      {
+        "threshold": 0.0608,
+        "net_profit_eur": -16692.0,
+        "capture_pct": 100.0
+      },
+      {
+        "threshold": 0.1015,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.1423,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.1831,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.2238,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.2646,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.3054,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.3462,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.3869,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.4277,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.4685,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.5092,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      },
+      {
+        "threshold": 0.55,
+        "net_profit_eur": 0.0,
+        "capture_pct": 0.0
+      }
+    ]
+  },
+  "equity": {
+    "bayes_threshold": 0.2111,
+    "by_age_band": {
+      "target_cal_fpr_pct": 0.0,
+      "raw_delta_fpr_pp": 0.0,
+      "raw_verdict": "PASS",
+      "mit_delta_fpr_pp": 74.05,
+      "mit_verdict": "FAIL",
+      "groups": [
+        {
+          "group": "<30",
+          "test_rows": 1666,
+          "sub_rate_pct": 22.15,
+          "roc_auc": 0.7165,
+          "raw_fpr_pct": 0.0,
+          "raw_tpr_pct": 0.0,
+          "mit_fpr_pct": 10.95,
+          "mit_tpr_pct": 30.62,
+          "equal_fpr_threshold": 0.073
+        },
+        {
+          "group": "30-44",
+          "test_rows": 4098,
+          "sub_rate_pct": 16.25,
+          "roc_auc": 0.7337,
+          "raw_fpr_pct": 0.0,
+          "raw_tpr_pct": 0.0,
+          "mit_fpr_pct": 3.76,
+          "mit_tpr_pct": 18.92,
+          "equal_fpr_threshold": 0.073
+        },
+        {
+          "group": "45-59",
+          "test_rows": 1557,
+          "sub_rate_pct": 21.45,
+          "roc_auc": 0.7171,
+          "raw_fpr_pct": 0.0,
+          "raw_tpr_pct": 0.0,
+          "mit_fpr_pct": 3.27,
+          "mit_tpr_pct": 14.37,
+          "equal_fpr_threshold": 0.0731
+        },
+        {
+          "group": "60+",
+          "test_rows": 503,
+          "sub_rate_pct": 37.77,
+          "roc_auc": 0.5905,
+          "raw_fpr_pct": 0.0,
+          "raw_tpr_pct": 0.0,
+          "mit_fpr_pct": 77.32,
+          "mit_tpr_pct": 84.21,
+          "equal_fpr_threshold": 0.0708
+        }
+      ]
+    },
+    "by_channel": {
+      "target_cal_fpr_pct": 0.0,
+      "raw_delta_fpr_pp": 0.0,
+      "raw_verdict": "PASS",
+      "mit_delta_fpr_pp": 2.12,
+      "mit_verdict": "PASS",
+      "groups": [
+        {
+          "group": "cellular",
+          "test_rows": 7125,
+          "sub_rate_pct": 20.49,
+          "roc_auc": 0.7293,
+          "raw_fpr_pct": 0.0,
+          "raw_tpr_pct": 0.0,
+          "mit_fpr_pct": 6.21,
+          "mit_tpr_pct": 23.7,
+          "equal_fpr_threshold": 0.073
+        },
+        {
+          "group": "telephone",
+          "test_rows": 699,
+          "sub_rate_pct": 14.16,
+          "roc_auc": 0.7571,
+          "raw_fpr_pct": 0.0,
+          "raw_tpr_pct": 0.0,
+          "mit_fpr_pct": 8.33,
+          "mit_tpr_pct": 23.23,
+          "equal_fpr_threshold": 0.0734
+        }
+      ]
+    }
+  },
+  "explainability": {
+    "champion_model": "clean_crm_irls_platt",
+    "sample_size": 7824,
+    "baseline_roc_auc": 0.7263,
+    "permutation_ranking": [
+      {
+        "feature": "month_sin",
+        "roc_auc_drop": 0.1589
+      },
+      {
+        "feature": "job_retired",
+        "roc_auc_drop": 0.01022
+      },
+      {
+        "feature": "poutcome_failure",
+        "roc_auc_drop": 0.0085
+      },
+      {
+        "feature": "is_prev_contacted",
+        "roc_auc_drop": 0.00702
+      },
+      {
+        "feature": "pdays_clean",
+        "roc_auc_drop": 0.00625
+      },
+      {
+        "feature": "poutcome_success",
+        "roc_auc_drop": 0.00565
+      },
+      {
+        "feature": "campaign",
+        "roc_auc_drop": 0.00281
+      },
+      {
+        "feature": "default_unknown",
+        "roc_auc_drop": 0.00153
+      },
+      {
+        "feature": "month_cos",
+        "roc_auc_drop": 0.00122
+      },
+      {
+        "feature": "has_housing_loan",
+        "roc_auc_drop": 0.00109
+      },
+      {
+        "feature": "job_admin_mgmt",
+        "roc_auc_drop": 0.00098
+      },
+      {
+        "feature": "has_personal_loan",
+        "roc_auc_drop": 0.00028
+      },
+      {
+        "feature": "edu_university",
+        "roc_auc_drop": 0.00017
+      },
+      {
+        "feature": "age",
+        "roc_auc_drop": 0.00012
+      },
+      {
+        "feature": "previous",
+        "roc_auc_drop": 0.0
+      },
+      {
+        "feature": "is_cellular",
+        "roc_auc_drop": 0.0
+      },
+      {
+        "feature": "job_student",
+        "roc_auc_drop": 0.0
+      },
+      {
+        "feature": "job_blue_collar",
+        "roc_auc_drop": 0.0
+      },
+      {
+        "feature": "marital_single",
+        "roc_auc_drop": 0.0
+      }
+    ],
+    "case_study": {
+      "lead_id": "BANK-31299",
+      "age_band": "30-44",
+      "actual_subscribed": 1,
+      "champ_prob": 0.0679,
+      "gbt_platt_prob": 0.0558,
+      "irls_prob": 0.0679,
+      "waterfall_top10": [
+        {
+          "feature": "month_sin",
+          "raw_value": 0.866,
+          "log_odds": -0.4488
+        },
+        {
+          "feature": "poutcome_failure",
+          "raw_value": 1.0,
+          "log_odds": -0.4168
+        },
+        {
+          "feature": "previous",
+          "raw_value": 2.0,
+          "log_odds": -0.2233
+        },
+        {
+          "feature": "is_cellular",
+          "raw_value": 1.0,
+          "log_odds": -0.1125
+        },
+        {
+          "feature": "age",
+          "raw_value": 33.0,
+          "log_odds": 0.065
+        },
+        {
+          "feature": "month_cos",
+          "raw_value": -0.5,
+          "log_odds": -0.06
+        },
+        {
+          "feature": "has_housing_loan",
+          "raw_value": 1.0,
+          "log_odds": -0.0545
+        },
+        {
+          "feature": "marital_single",
+          "raw_value": 1.0,
+          "log_odds": 0.0032
+        },
+        {
+          "feature": "is_prev_contacted",
+          "raw_value": 0.0,
+          "log_odds": 0.0
+        },
+        {
+          "feature": "pdays_clean",
+          "raw_value": 30.0,
+          "log_odds": -0.0
+        }
+      ],
+      "features": {
+        "age": 33.0,
+        "is_prev_contacted": 0.0,
+        "pdays_clean": 30.0,
+        "campaign": 2.0,
+        "previous": 2.0,
+        "is_cellular": 1.0,
+        "poutcome_success": 0.0,
+        "poutcome_failure": 1.0,
+        "job_retired": 0.0,
+        "job_student": 0.0,
+        "job_blue_collar": 0.0,
+        "job_admin_mgmt": 0.0,
+        "edu_university": 0.0,
+        "marital_single": 1.0,
+        "has_housing_loan": 1.0,
+        "has_personal_loan": 0.0,
+        "default_unknown": 0.0,
+        "month_sin": 0.866,
+        "month_cos": -0.5
+      }
+    }
+  },
+  "ledger": {
+    "valid": true,
+    "rows": 67,
+    "head_hash": "ead2d5aaacfabbf73e65c597556553764fad5220d9e829da5f4440bb166d06b9"
+  },
+  "charts": [
+    "bank_leakage_and_roi.png",
+    "bank_conformal_and_2010_shift.png",
+    "bank_equity_and_explain.png"
+  ]
+}

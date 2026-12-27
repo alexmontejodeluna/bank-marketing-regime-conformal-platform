@@ -1,0 +1,24 @@
+{
+  "lead_id": "BANK-31299",
+  "features": {
+    "age": 33.0,
+    "is_prev_contacted": 0.0,
+    "pdays_clean": 30.0,
+    "campaign": 2.0,
+    "previous": 2.0,
+    "is_cellular": 1.0,
+    "poutcome_success": 0.0,
+    "poutcome_failure": 1.0,
+    "job_retired": 0.0,
+    "job_student": 0.0,
+    "job_blue_collar": 0.0,
+    "job_admin_mgmt": 0.0,
+    "edu_university": 0.0,
+    "marital_single": 1.0,
+    "has_housing_loan": 1.0,
+    "has_personal_loan": 0.0,
+    "default_unknown": 0.0,
+    "month_sin": 0.866,
+    "month_cos": -0.5
+  }
+}

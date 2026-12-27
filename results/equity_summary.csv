@@ -1,0 +1,7 @@
+axis,group,test_rows,sub_rate_pct,roc_auc,raw_fpr_pct,mit_fpr_pct,raw_tpr_pct,mit_tpr_pct
+by_age_band,<30,1666,22.15,0.7165,0.0,10.95,0.0,30.62
+by_age_band,30-44,4098,16.25,0.7337,0.0,3.76,0.0,18.92
+by_age_band,45-59,1557,21.45,0.7171,0.0,3.27,0.0,14.37
+by_age_band,60+,503,37.77,0.5905,0.0,77.32,0.0,84.21
+by_channel,cellular,7125,20.49,0.7293,0.0,6.21,0.0,23.7
+by_channel,telephone,699,14.16,0.7571,0.0,8.33,0.0,23.23
